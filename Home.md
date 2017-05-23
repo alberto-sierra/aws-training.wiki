@@ -1,7 +1,7 @@
 ## **Contents**
 
 ### Security, Identity & Compliance
-* IAM
+* [IAM](https://github.com/alberto-sierra/aws-training/wiki/IAM)
 
 ### Storage
 * [S3](https://github.com/alberto-sierra/aws-training/wiki/S3)
