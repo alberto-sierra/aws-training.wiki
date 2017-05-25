@@ -12,7 +12,7 @@
 ## Instance types
 
 | Type  | Description
-| :---: |
+| :---: | ---
 | **D** | Dense storage (density)
 | **I** | High-speed storage (IOPS)
 | **R** | Memory optimized (RAM)
