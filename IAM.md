@@ -7,10 +7,14 @@
 * identity federation: AD, Facebook, etc.
 * provides billing alarm with CloudWatch
 
-***
-
+## Access
 * Programmatic access: Access Key ID and Secret Access Key
 * Management console access: Username and password (+ 2FA)
+* **roles**
+  * more secure than access keys
+  * easier to manage
+  * universal (not regional)
+  * changes are immediate
 
 ### Defaults
 
@@ -33,4 +37,3 @@
 * authenticates via Facebook, Google, etc. and get an access token
 * obtain temporary security credentials and assume role with Web Identity
 * once the role has been assumed, AWS resources can be accessed
-

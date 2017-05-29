@@ -30,14 +30,26 @@
 * automatically replicated within the same AZ
 * root volume deleted by default on instance termination
 * root volumes from **stock** AMIs cannot be encrypted
+* EBS-backed instances can be stopped, started and restarted without data loss.
 
-## Volume types
+## Snapshots
 
-* General purpose SSD (**GP2**): < 10000 IOPS
-* Provisioned IOPS SSD (**IO1**): > 10000 IOPS, NoSQL DBs
-* Throughput Optimized HDD (**ST1**): Big Data, Logging, Data Warehousing, no boot disk.
-* Cold HDD (**SC1**): lowest cost for infrequent access, file server, no boot disk.
-* Magnetic (**Standard**): lowest cost per GB, bootable.
+* point in time copies of a volume
+* snapshots are incremental
+* snapshots of encrypted volumes are encrypted automatically
+* volumes restored from encrypted snapshots are encrypted automatically
+* a snapshot of a root volume for an AMI cannot be deleted until the AMI is de-registered
+* snapshots are stored in S3
+* to snapshot a root volume the instance must be stopped
+
+## Volumes
+* volumes are stored on EBS
+* types
+  * General purpose SSD (**GP2**): < 10000 IOPS
+  * Provisioned IOPS SSD (**IO1**): > 10000 IOPS, NoSQL DBs
+  * Throughput Optimized HDD (**ST1**): Big Data, Logging, Data Warehousing, no boot disk.
+  * Cold HDD (**SC1**): lowest cost for infrequent access, file server, no boot disk.
+  * Magnetic (**Standard**): lowest cost per GB, bootable.
 
 ## Termination protection
 
@@ -53,6 +65,12 @@
 * a single instance can have multiple security groups assigned
 * changes to security groups are applied immediately
 
+## Instance meta-data
+* http://169.254.169.254/latest/meta-data
+* user-data is limited to 16KB
+* user-data must be base64-encoded
+* user-data is executed only at launch
+
 ## SSH key pairs
 
 `aws ec2 import-key-pair --key-name <key-name> --public-key-material file://<public-key-path>`
@@ -65,3 +83,43 @@
 
 * **System**: Virtualization hardware checks
 * **Instance**: OS-level checks
+
+## RAID
+* it can be used to improve I/O performance
+* snapshots must be application-consistent
+  * freeze the filesystem
+  * unmount the RAID array
+  * shut down the instance
+
+## AMI (Amazon Machine Image)
+* AMIs are regional
+* can be created from snapshots
+* can use encrypted root volume
+* encrypted AMIs cannot be shared
+* EBS-backed
+  * optionally, root volumes can be kept after instance deletion
+* instance storage backed (ephemeral storage)
+  * cannot be stopped
+  * if the underlying host fails, data is lost
+
+## [Elastic Load Balancing (ELB)](https://github.com/alberto-sierra/aws-training/wiki/ELB)
+
+## Auto-Scaling
+> helps you maintain application availability and allows you to scale your Amazon EC2 capacity up or down automatically according to conditions you define
+
+* when Auto Scaling detects a failed health check, it can replace the instance automatically
+* an **Auto Scaling group** contains a collection of EC2 instances that share similar characteristics and are treated as a logical grouping for the purposes of fleet management and dynamic scaling
+* a **launch configuration** is a template that an Auto Scaling group uses to launch EC2 instances (ID of the AMI, the instance type, a key pair, one or more security groups, and a block device mapping)
+* auto scaling groups are regional constructs. They can span Availability Zones, but not AWS regions.
+* **lifecycle hooks** let you take action before an instance goes into service or before it gets terminated
+* **stateful instance**: an instance that has data on it, which exists only on that instance
+
+## Placement Groups
+> A placement group is a logical grouping of instances within a single Availability Zone. Placement groups are recommended for applications that benefit from low network latency, high network throughput, or both.
+
+* cannot span multiple AZs
+* name must be unique within the AWS account
+* only specific instances types (http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-groups.html#concepts-placement-groups)
+* AWS recommends to run homogeneous instances (same size/family)
+* placement groups cannot be merged
+* an existing instance cannot be moved to a placement group
