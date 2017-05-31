@@ -13,9 +13,13 @@
 
 ### Network & Content Delivery
 * [CloudFront](https://github.com/alberto-sierra/aws-training/wiki/CloudFront)
+* [Route 53](https://github.com/alberto-sierra/aws-training/wiki/Route53)
 
 ### Migration
 * [Snowball](https://github.com/alberto-sierra/aws-training/wiki/Snowball)
 
 ### Management Tools
 * [CloudWatch](https://github.com/alberto-sierra/aws-training/wiki/CloudWatch)
+
+### Databases
+* [Overview](https://github.com/alberto-sierra/aws-training/wiki/Databases)
